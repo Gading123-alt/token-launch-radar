@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOKEN LAUNCH RADAR — what the token would be worth today</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E◎%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <canvas id="sweep" width="150" height="150"></canvas>
+  <div id="title-block">
+    <h1>TOKEN LAUNCH <span>RADAR</span></h1>
+    <p id="tagline">What would the token be worth if it issued <em>today</em> — priced like the neighbours who already did.</p>
+    <p id="meta-line"></p>
+  </div>
+  <div id="kpis"></div>
+</header>
+
+<section id="controls">
+  <input id="search" type="search" placeholder="Search protocol, category, chain…">
+  <select id="category-filter"><option value="">All categories</option></select>
+  <select id="confidence-filter">
+    <option value="">Any confidence</option>
+    <option value="high">High confidence</option>
+    <option value="medium">Medium</option>
+    <option value="low">Low</option>
+  </select>
+  <label class="toggle"><input type="checkbox" id="watchlist-only"> Watchlist only ($50M+ floor)</label>
+  <label class="toggle"><input type="checkbox" id="early-only"> Off-watchlist finds</label>
+  <span id="result-count"></span>
+</section>
+
+<main id="layout">
+  <section id="board-wrap">
+    <table id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Multiple</th>
+        <th class="num">Implied value</th><th>Confidence</th><th></th>
+      </tr></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p id="board-note">Implied value is this board's claim, priced from the sealed snapshot — never a prediction that a token will issue. A protocol <em>records</em> no token in the snapshot; that is not proof it has none.</p>
+  </section>
+
+  <aside id="side">
+    <section class="card" id="detail-card">
+      <h2 id="detail-title">Select a protocol</h2>
+      <div id="detail-body"><p class="dim">Click any row for the full pricing breakdown and its farm plan.</p></div>
+    </section>
+    <section class="card">
+      <h2>TVL vs implied value</h2>
+      <canvas id="scatter" width="520" height="300"></canvas>
+      <p class="dim small">Each dot is a board protocol. Above the line, the market prices neighbours richly; below it, cheaply.</p>
+    </section>
+    <section class="card">
+      <h2>Category multiples</h2>
+      <div id="category-bars"></div>
+    </section>
+    <section class="card" id="method-card">
+      <h2>How the radar prices</h2>
+      <ol id="method-list">
+        <li><strong>Neighbours first.</strong> Every protocol that records a token with a market cap gives a priced ratio: mcap ÷ TVL.</li>
+        <li><strong>Category median, shrunk.</strong> A category's multiple is its median ratio pulled toward the global median by comp count — two comps don't dictate, zero comps inherit the global multiple and say so.</li>
+        <li><strong>Four small adjustments:</strong> 7-day TVL momentum (±16% max), chain breadth, listing age, and a size damper so $2.7B isn't priced like $70M.</li>
+        <li><strong>The floor is not a ceiling.</strong> The board ranks every tokenless protocol from $5M TVL up — the early finds below the $50M watchlist floor are the point of a radar.</li>
+        <li><strong>Wrapped and staked products are excluded</strong> — farming them farms somebody else's token.</li>
+      </ol>
+      <p class="dim small" id="method-foot"></p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span>TOKEN LAUNCH RADAR · priced from the sealed DefiLlama snapshot · farm plans are research, not financial advice</span>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
